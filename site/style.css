@@ -1,0 +1,388 @@
+:root {
+  color-scheme: light;
+  --ink: #172b34;
+  --accent: #0b6264;
+  --soft: #f3f7f8;
+  --muted: #455b64;
+  --line: #d6e2e5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 1;
+  transform: translateY(calc(-100% - 1rem));
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border-radius: 0.35rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner,
+.page,
+.site-footer {
+  box-sizing: border-box;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 5vw, 3rem);
+}
+
+.site-header-inner,
+.site-header nav,
+.section-nav,
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.site-header-inner {
+  justify-content: space-between;
+  padding-block: 0.55rem;
+}
+
+.site-brand,
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.site-brand {
+  color: var(--ink);
+  font-size: 1.24rem;
+  font-weight: 750;
+}
+
+.site-header nav {
+  gap: 0.15rem 0.25rem;
+}
+
+.site-header nav a {
+  padding-inline: 0.65rem;
+  border-radius: 0.4rem;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  background: #e1eeef;
+}
+
+.site-header nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.page {
+  padding-block: clamp(2rem, 6vw, 4.5rem) 3rem;
+}
+
+.page-header {
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.18;
+}
+
+h1 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  margin: 1.4rem 0 0.6rem;
+  font-size: 1.18rem;
+}
+
+p {
+  max-width: 72ch;
+  margin: 0.6rem 0 1rem;
+}
+
+.lede {
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: clamp(1.12rem, 2.5vw, 1.38rem);
+  line-height: 1.5;
+}
+
+.page section {
+  margin-block-start: clamp(2rem, 5vw, 3.5rem);
+}
+
+.page-actions,
+.section-nav {
+  margin-block-start: 1.1rem;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.45rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: #084b4d;
+}
+
+.capabilities,
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.checks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+
+.capabilities > div,
+.checks > div {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+
+.checks > div {
+  background: var(--soft);
+}
+
+.capabilities dt,
+.checks dt {
+  font-weight: 700;
+}
+
+.capabilities dd,
+.checks dd {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+}
+
+.checks dd {
+  color: var(--accent);
+  font-size: 1.65rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.checks small {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.table-scroll,
+figure.diagram .diagram-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table-scroll {
+  margin-block: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+caption {
+  padding-bottom: 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+thead {
+  background: var(--soft);
+}
+
+tbody th {
+  font-weight: 550;
+}
+
+.live {
+  color: var(--muted);
+}
+
+figure.diagram {
+  max-width: 100%;
+  margin: 1.25rem 0;
+}
+
+figure.diagram .diagram-scroll {
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--soft);
+}
+
+figure.diagram .architecture-diagram {
+  display: block;
+  width: 100%;
+  min-width: 56.25rem;
+  height: auto;
+  overflow-wrap: normal;
+}
+
+figure.diagram figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+ol.lifecycle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+ol.lifecycle li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+ol.lifecycle li:not(:last-child)::after {
+  color: var(--accent);
+  content: "→";
+}
+
+ol.lifecycle code,
+.lifecycle-branch code {
+  display: inline-block;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--soft);
+}
+
+code,
+pre {
+  font-family: ui-monospace, Consolas, "Liberation Mono", monospace;
+}
+
+code {
+  padding: 0.12em 0.28em;
+  border-radius: 0.25rem;
+  background: var(--soft);
+  font-size: 0.9em;
+}
+
+pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.code-block {
+  margin-block: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--soft);
+}
+
+button[data-copy]:not([hidden]) {
+  min-height: 2.75rem;
+  margin: 0 0 0.65rem 1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.4rem;
+  color: var(--accent);
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button[data-copy]:not([hidden]):hover {
+  background: #e1eeef;
+}
+
+.copy-status {
+  margin-inline: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  padding-block: 1.2rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Table cells break between words, not inside them. */
+th,
+td {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+th:first-child,
+td:first-child {
+  min-width: 10rem;
+}

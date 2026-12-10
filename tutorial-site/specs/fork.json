@@ -1,0 +1,38 @@
+{
+ "title": "f",
+ "components": [
+  {
+   "type": "cascade",
+   "heading": "Bad answer path",
+   "caption": "The checker gives the model one more try. Then it fails the run in the open.",
+   "options": [
+    {
+     "when": "First answer",
+     "item": {
+      "icon": "filter",
+      "title": "Check citations",
+      "line": "Is each cited record real and read in this run?"
+     }
+    },
+    {
+     "when": "If a citation is bad",
+     "item": {
+      "icon": "refresh",
+      "title": "One repair try",
+      "line": "Send the errors back and ask again",
+      "state": "warn"
+     }
+    },
+    {
+     "when": "If still bad",
+     "item": {
+      "icon": "cross",
+      "title": "Mark invalid",
+      "line": "Report the errors. Nothing is saved as fact.",
+      "state": "fail"
+     }
+    }
+   ]
+  }
+ ]
+}

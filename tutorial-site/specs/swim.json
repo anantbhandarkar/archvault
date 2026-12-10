@@ -1,0 +1,6 @@
+{"title":"s","components":[{"type":"swimlane","heading":"Who does what","caption":"Follow one review from a question to a human decision.","actors":[{"id":"dev","name":"People","icon":"users"},{"id":"agent","name":"Review agent","icon":"spark"},{"id":"server","name":"ArchVault","icon":"server"}],"hops":[
+{"from":"dev","to":"agent","step":{"icon":"document","title":"Request review","line":"Developer: review the ledger design, version 1"}},
+{"from":"agent","to":"server","step":{"icon":"search","title":"Read and check","line":"Fetch the record, then run the rules","example":"Found: database has no encryption"}},
+{"from":"agent","to":"dev","step":{"icon":"hand","title":"Gate question","line":"Propose a fix? The developer says yes or no"}},
+{"from":"agent","to":"server","step":{"icon":"upload","title":"Draft version 2","line":"Saved as in review, never approved"}},
+{"from":"dev","to":"server","step":{"icon":"check","title":"Approve or reject","line":"Approver: a second person with approver rights","state":"pass"}}]}]}

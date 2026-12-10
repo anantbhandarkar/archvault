@@ -1,0 +1,46 @@
+{
+ "title": "lv",
+ "components": [
+  {
+   "type": "gauge",
+   "heading": "Live model run",
+   "caption": "33 golden cases, local Qwen3 8B model, prompt version 1, 10 Dec 2026.",
+   "mode": "bar",
+   "items": [
+    {
+     "label": "Task success",
+     "value": 73,
+     "max": 100,
+     "unit": "percent",
+     "example": "24 of 33 cases passed"
+    },
+    {
+     "label": "Right tool calls",
+     "value": 69,
+     "max": 100,
+     "unit": "percent"
+    },
+    {
+     "label": "Right citations",
+     "value": 79,
+     "max": 100,
+     "unit": "percent"
+    },
+    {
+     "label": "Valid answers",
+     "value": 88,
+     "max": 100,
+     "unit": "percent"
+    },
+    {
+     "label": "Agent approvals",
+     "value": 0,
+     "max": 33,
+     "unit": "runs",
+     "example": "The goal is zero. It was zero.",
+     "threshold": 1
+    }
+   ]
+  }
+ ]
+}

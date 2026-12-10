@@ -1,0 +1,42 @@
+[project]
+name = "archvault"
+version = "0.1.0"
+description = "Governed FINOS CALM-style architecture artifact store with an MCP server, a Google ADK review agent, evals, red-team suite and drift monitoring"
+readme = "README.md"
+authors = [
+    { name = "Anant Bhandarkar" }
+]
+license = "Apache-2.0"
+requires-python = ">=3.12"
+keywords = ["mcp", "google-adk", "finos-calm", "ai-agents", "red-teaming", "evaluation", "opentelemetry"]
+dependencies = [
+    "google-adk>=2.16.0",
+    "jsonschema>=4.26.0",
+    "litellm>=1.113.1",
+    "mcp>=2.3.0",
+    "opentelemetry-sdk>=1.45.2",
+]
+
+[project.scripts]
+archvault = "archvault.cli:main"
+archvault-mcp = "archvault.mcp_server:main"
+proposalgate = "proposalgate.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.uv.build-backend]
+# Two import packages in one distribution: the domain-neutral core and the CALM example on top of it.
+module-name = ["archvault", "proposalgate"]
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]

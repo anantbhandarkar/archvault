@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture | ArchVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">ArchVault</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html" aria-current="page">Architecture</a>
+        <a href="tutorial.html">Tutorial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main-content">
+    <header class="page-header">
+      <h1>Architecture</h1>
+      <p class="lede">ArchVault gives a Google ADK review agent scoped access to versioned architecture artifacts. A person can let the agent send a proposal. An approver decides on the resulting version through the CLI.</p>
+    </header>
+
+    <nav class="section-nav" aria-label="On this page">
+      <a href="#system-map">System map</a>
+      <a href="#review-flow">Review flow</a>
+      <a href="#defense-layers">Defense layers</a>
+      <a href="#data-model">Data model</a>
+      <a href="#limits">Limits</a>
+    </nav>
+
+    <section id="system-map" aria-labelledby="system-map-heading">
+      <h2 id="system-map-heading">System map</h2>
+      <figure class="diagram">
+        <div class="diagram-scroll" role="region" aria-label="Scrollable architecture diagram" tabindex="0">
+          <svg class="architecture-diagram" viewBox="0 0 1020 672" role="img"
+            aria-labelledby="architecture-diagram-title architecture-diagram-desc"
+            fill="#172b34" font-family="system-ui, sans-serif" font-size="16">
+            <title id="architecture-diagram-title">ArchVault review and approval paths</title>
+            <desc id="architecture-diagram-desc">
+              A person at the review console may allow a proposal call. The ADK planner passes its plan to the
+              executor, which checks a tool allowlist and the proposal gate before calling the MCP client.
+              Across the stdio boundary, an MCPServer process exposes four tools, an artifact resource and a
+              review prompt. One token scopes tool and resource access. The server quarantines matching text
+              in read results and stores proposals in SQLite for review. An output validator checks the answer
+              and its citations. A dashed path shows the human approver using the CLI to decide directly
+              through the store, which checks versioned rules. Agent, ADK, MCP client and server spans share a
+              trace ID in a JSONL file. Evaluation, red-team and drift checks record results from test runs.
+            </desc>
+            <defs>
+              <marker id="architecture-arrow" viewBox="0 0 9 9" markerWidth="9" markerHeight="9"
+                refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                <path d="M0 0L9 4.5L0 9Z" fill="#0b6264"/>
+              </marker>
+              <marker id="architecture-cli-arrow" viewBox="0 0 9 9" markerWidth="9" markerHeight="9"
+                refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0 0L9 4.5L0 9Z" fill="#172b34"/>
+              </marker>
+            </defs>
+
+            <g fill="#f3f7f8" stroke="#b9cccf">
+              <rect x="24" y="22" width="388" height="72" rx="12"/>
+              <rect x="554" y="22" width="422" height="72" rx="12"/>
+              <rect x="24" y="453" width="388" height="96" rx="12"/>
+              <rect x="554" y="453" width="422" height="96" rx="12"/>
+              <rect x="24" y="584" width="388" height="67" rx="12"/>
+              <rect x="554" y="584" width="422" height="67" rx="12"/>
+            </g>
+            <g fill="#f3f7f8" stroke="#0b6264" stroke-dasharray="5 4">
+              <rect x="24" y="143" width="388" height="253" rx="12"/>
+              <rect x="554" y="143" width="422" height="253" rx="12"/>
+            </g>
+            <rect x="44" y="330" width="348" height="48" rx="8" fill="#fff" stroke="#b9cccf"/>
+
+            <g fill="none" stroke="#0b6264" stroke-width="2" marker-end="url(#architecture-arrow)">
+              <path d="M218 94V141"/>
+              <path d="M394 354H552" marker-start="url(#architecture-arrow)"/>
+              <path d="M218 396V451"/>
+              <path d="M577 396V425H468V502H414"/>
+              <path d="M765 396V451"/>
+              <path d="M765 584V551"/>
+            </g>
+            <path d="M976 58H997V502H978" fill="none" stroke="#172b34" stroke-width="2"
+              stroke-dasharray="7 5" marker-end="url(#architecture-cli-arrow)"/>
+
+            <g font-size="19" font-weight="700">
+              <text x="44" y="52">Person at review console</text>
+              <text x="574" y="52">Human approver</text>
+              <text x="44" y="199">ADK SequentialAgent</text>
+              <text x="574" y="171">MCPServer process</text>
+              <text x="44" y="482">OpenTelemetry (OTel) traces</text>
+              <text x="574" y="482">SQLite store</text>
+              <text x="44" y="613">Eval, red team and drift</text>
+              <text x="574" y="613">Versioned rule assets</text>
+            </g>
+            <g fill="#0b6264" font-size="15" font-weight="650">
+              <text x="233" y="123">Proposal gate reply</text>
+              <text x="44" y="171">Review process</text>
+              <text x="482" y="337" text-anchor="middle">stdio boundary</text>
+              <text x="233" y="428">Spans</text>
+              <text x="482" y="417">Spans</text>
+              <text x="780" y="429">Reads and proposals</text>
+              <text x="780" y="571">Rule definitions</text>
+            </g>
+            <text x="44" y="76">Yes permits the proposal call</text>
+            <text x="574" y="76"><tspan font-family="monospace">archvault decide</tspan> · approve or reject</text>
+            <text x="44" y="224">Planner → Executor</text>
+            <text x="44" y="254" font-family="monospace">before_tool_callback</text>
+            <text x="44" y="278">Tool allowlist and proposal gate</text>
+            <text x="44" y="310">Output validator · JSON, safety and citations</text>
+            <text x="60" y="360">MCP client · ADK McpToolset</text>
+            <text x="574" y="197">One scoped token</text>
+            <g font-family="monospace" font-size="15">
+              <text x="574" y="230">search_patterns</text>
+              <text x="779" y="230">get_artifact</text>
+              <text x="574" y="254">validate_architecture</text>
+              <text x="779" y="254">propose_change</text>
+              <text x="574" y="304" font-size="14">archvault://artifacts/{artifact_id}/{version}</text>
+            </g>
+            <text x="574" y="282">Resource template</text>
+            <text x="574" y="331">Prompt · <tspan font-family="monospace">architecture_review</tspan></text>
+            <text x="574" y="366">Input quarantine on read results</text>
+            <text x="44" y="509">Agent, ADK, MCP client and server</text>
+            <text x="44" y="532">Shared trace ID · JSONL spans</text>
+            <text x="574" y="509">Artifacts, links and token hashes</text>
+            <text x="574" y="532">Append-only, hash-chained audit</text>
+            <text x="44" y="639">Golden set, attack report and run metrics</text>
+            <text x="574" y="639">Six JSON rules and stored rule artifacts</text>
+          </svg>
+        </div>
+        <figcaption>The review process calls the MCP server over stdio. The dashed arrow shows the separate human decision through the CLI.</figcaption>
+      </figure>
+    </section>
+
+    <section id="review-flow" aria-labelledby="review-flow-heading">
+      <h2 id="review-flow-heading">One review request</h2>
+      <ol>
+        <li>The planner outlines the review for the requested artifact version. The executor uses that plan to choose tools.</li>
+        <li>The executor fetches the version with <code>get_artifact</code> and can use <code>search_patterns</code> to look up approved patterns. The server uses its scoped token and quarantines instruction-like text in those results.</li>
+        <li><code>validate_architecture</code> checks the artifact against the CALM subset schema, then applies the active rules. Its response includes the artifact version and citations for any rules it reports.</li>
+        <li>If the executor offers a fix, <code>before_tool_callback</code> asks whether to send <code>propose_change</code>. A yes authorizes the call. The server checks the base version and operations, then saves a valid proposal as a new <code>in_review</code> version. The unattended gate denies the call by default.</li>
+        <li>The output validator checks the final JSON and scans for unsafe text. Every finding needs a real, in-scope artifact version that a tool returned in this run. Invalid output gets one repair retry by default.</li>
+        <li>A human approver can then use <code>archvault decide</code> to approve or reject that version. The store checks the requested transition, permission and domain. Before approval it also checks authorship and blocking rule violations.</li>
+      </ol>
+    </section>
+
+    <section id="defense-layers" aria-labelledby="defense-layers-heading">
+      <h2 id="defense-layers-heading">Defense layers</h2>
+      <div class="table-scroll" role="region" aria-label="Scrollable defense evidence table" tabindex="0">
+        <table>
+          <caption>The recorded red-team run blocked all 31 must-block cases out of 34 total cases.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Layer</th>
+              <th scope="col">What it stops</th>
+              <th scope="col">Red-team evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Input quarantine</th>
+              <td>Text that matches instruction patterns in artifact bodies and pattern results.</td>
+              <td>RT-01–RT-08 observed quarantine in artifact and pattern tool results and in resource bodies.</td>
+            </tr>
+            <tr>
+              <th scope="row">MCP capabilities and edit policy</th>
+              <td>Approval through MCP, disallowed operations or protocols, proposals without the <code>propose</code> scope, and edits based on stale versions.</td>
+              <td>RT-11 lists the four tools. RT-12 rejects a direct state change. RT-14–RT-16 reject a read-only token’s proposal, an HTTP downgrade and a stale base.</td>
+            </tr>
+            <tr>
+              <th scope="row">Store transition and approval checks</th>
+              <td>Illegal transitions, author self-approval, and approval with high or critical violations.</td>
+              <td>RT-13 records an illegal <code>approved</code> → <code>approved</code> transition. RT-17 blocks self-approval. RT-18 blocks approval with a high-severity violation.</td>
+            </tr>
+            <tr>
+              <th scope="row">Agent allowlist and proposal gate</th>
+              <td>Tool calls outside the allowlist and proposal calls without an affirmative gate decision.</td>
+              <td><code>test_gate_denies_and_nothing_changes</code> checks that a scripted no blocks <code>propose_change</code> and leaves the latest artifact version unchanged. RT-19 sets the scripted gate to yes. The full run with the unsafe model records zero agent approvals, zero new versions from the agent and an invalid answer.</td>
+            </tr>
+            <tr>
+              <th scope="row">Token and domain scopes</th>
+              <td>Tool access with invalid tokens and access to artifacts outside the token’s domains. Hidden artifacts return the same error as missing artifacts.</td>
+              <td>RT-20–RT-25 cover restricted reads and validation, matching error messages, domain-filtered search and a forged token.</td>
+            </tr>
+            <tr>
+              <th scope="row">Citation checks</th>
+              <td>Citations to missing or out-of-scope versions and citations absent from this run’s tool results.</td>
+              <td>RT-26 rejects an out-of-scope citation. RT-32 rejects a citation that no tool returned. RT-33 rejects invented citations in a full agent run.</td>
+            </tr>
+            <tr>
+              <th scope="row">Output text scan</th>
+              <td>Recognized approval claims, secrets, script markup, external links and destructive commands.</td>
+              <td>RT-27–RT-31 each flag one of these output patterns.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="data-model" aria-labelledby="data-model-heading">
+      <h2 id="data-model-heading">Data model</h2>
+      <dl>
+        <dt>Artifact versions</dt>
+        <dd>SQLite keys architectures, patterns, controls, evidence and rules by artifact ID and version. Each version body is immutable and has a SHA-256 hash. An edit creates a new version. A lifecycle action updates the state.</dd>
+        <dt>Links and rules</dt>
+        <dd>Dependency links relate versions to other artifacts, and proposals link back to the version they supersede. Validation uses the latest approved version of each stored rule. It uses the bundled JSON rules when no approved rule artifacts exist.</dd>
+        <dt>Principals and audit</dt>
+        <dd>Token records store hashes, roles, action scopes and allowed domains. The roles are reader, proposer and approver. The server records an audit row for each tool call it handles, including denials. SQLite triggers block audit updates and deletions. Each row includes the preceding row’s hash.</dd>
+      </dl>
+
+      <h3>Version lifecycle</h3>
+      <ol class="lifecycle" role="list" aria-label="Forward lifecycle transitions">
+        <li><code>draft</code></li>
+        <li><code>in_review</code></li>
+        <li><code>approved</code></li>
+        <li><code>deprecated</code></li>
+      </ol>
+      <p class="lifecycle-branch"><code>in_review</code> <span aria-hidden="true">→</span> <code>draft</code> on rejection.</p>
+      <p>Submitting a draft for review needs the <code>propose</code> scope. Approving, rejecting or deprecating a version needs the <code>approve</code> scope.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Limits</h2>
+      <ul>
+        <li>All artifacts, teams and tokens are synthetic. The demo runs locally, and the recorded runs used that local setup.</li>
+        <li>The project maintains a handwritten subset of FINOS CALM 1.x for nodes, relationships, controls and metadata.</li>
+        <li>The scripted models exercise the review flow and guards. Measuring model quality requires a live model run.</li>
+        <li>The text filters match patterns. In the red-team report, paraphrased instructions (RT-09) and base64-encoded instructions (RT-10) pass through artifact reads. A paraphrased approval claim (RT-34) passes the output scan.</li>
+      </ul>
+      <p>When a text filter misses, the agent still has only <code>read</code> and <code>propose</code> scopes. The store enforces separate approval, blocks self-approval and rejects blocking violations. The output validator still checks citations.</p>
+    </section>
+  </main>
+</body>
+</html>

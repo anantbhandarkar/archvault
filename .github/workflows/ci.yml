@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12
+      # Unit, MCP, ADK-agent (scripted model), golden-set and red-team regression tests. No network model calls.
+      - run: uv run python -m pytest -q
+      - name: Red-team regression gate (fails on any must_block miss)
+        run: uv run archvault redteam

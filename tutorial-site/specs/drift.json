@@ -1,0 +1,3 @@
+{"title":"dr","components":[{"type":"compare","heading":"Two prompt versions","caption":"Same model, same 33 cases. Only the prompt changed. No metric dropped more than 5 points.","rows":["Task success","Right citations","Right tool calls","Middle wait","Flag raised"],"options":[
+{"title":"Prompt v1","icon":"document","values":["73 percent","79 percent","69 percent","149 seconds","Baseline"]},
+{"title":"Prompt v2","icon":"document","values":["70 percent, minus 3","91 percent, plus 12","72 percent, plus 3","171 seconds","No"]}]}]}

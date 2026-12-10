@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+!reports/metrics.db
+.archvault-tokens.json
+reports/traces.jsonl
+.pytest_cache/
+
+# Personal career notes: kept local, never published
+RESUME-CLAIMS.md
+reports/live-traces.jsonl
+tutorial-site/.wrangler/
+tutorial-site/*.frag
+.wrangler/

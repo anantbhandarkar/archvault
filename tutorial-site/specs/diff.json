@@ -1,0 +1,26 @@
+{
+ "title": "d",
+ "allow": [
+  "AI"
+ ],
+ "components": [
+  {
+   "type": "diff",
+   "heading": "The core idea",
+   "caption": "The agent can suggest. Only a person can approve.",
+   "before": {
+    "icon": "bolt",
+    "title": "Full-access agent",
+    "line": "Reads, edits and approves in one step",
+    "example": "One wrong step goes straight to the record"
+   },
+   "after": {
+    "icon": "shield",
+    "title": "Agent that proposes",
+    "line": "Reads with limits, then drafts a change for review",
+    "example": "Change waits as in review until a person decides"
+   },
+   "change": "Move approval out of the agent"
+  }
+ ]
+}

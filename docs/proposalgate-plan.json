@@ -1,0 +1,135 @@
+{
+ "goal": "Proposal Gate week 1-2: extract a domain-neutral core (src/proposalgate) from ArchVault, keep ArchVault as example #1 on top of the core, add core tests and a promptfoo export. Build in /tmp/pg-build/archvault; copy back only after the live eval log shows both prompt runs done.",
+ "decisions": [
+  "ArchVault modules become thin wrappers over proposalgate (one rule, one function, L09). Rejected: a parallel copy of the code, because two copies drift.",
+  "ArchVault MCP tool names stay (search_patterns, get_artifact, validate_architecture, propose_change) because the golden set and red-team cases call them. The core also ships a generic server with neutral names (search_assets, get_asset, validate_asset, propose_change).",
+  "The CALM schema stays the hand-written subset. The official FINOS CALM schema needs the owner's yes for the download: open item.",
+  "promptfoo is not installed and is not downloaded. The export writes a config plus a local Python provider that runs the scripted reference model (no paid calls). Running promptfoo itself is an open item."
+ ],
+ "steps": [
+  {
+   "id": "S1-core",
+   "owner": "main",
+   "model": "opus-5.5",
+   "kind": "build",
+   "files": [
+    "src/proposalgate/__init__.py",
+    "src/proposalgate/domain.py",
+    "src/proposalgate/store.py",
+    "src/proposalgate/rules.py",
+    "src/proposalgate/guard.py",
+    "src/proposalgate/gate.py",
+    "src/proposalgate/grounding.py",
+    "src/proposalgate/mcp.py",
+    "src/proposalgate/telemetry.py",
+    "src/proposalgate/drift.py",
+    "src/proposalgate/redteam.py",
+    "src/proposalgate/cli.py",
+    "src/proposalgate/py.typed",
+    "pyproject.toml"
+   ],
+   "depends_on": [],
+   "proof": "uv run python -c 'import proposalgate.store, proposalgate.mcp, proposalgate.cli'"
+  },
+  {
+   "id": "S2-promptfoo",
+   "owner": "subagent",
+   "model": "sonnet-5.5",
+   "kind": "build",
+   "files": [
+    "src/proposalgate/export/__init__.py",
+    "src/proposalgate/export/promptfoo.py",
+    "tests/test_promptfoo_export.py"
+   ],
+   "depends_on": [],
+   "proof": "uv run python -m pytest -q tests/test_promptfoo_export.py",
+   "notes": "S2 also wrote src/archvault/promptfoo_provider.py. S4 took that file over after S2 finished, to reuse proposalgate.redteam.run_cases."
+  },
+  {
+   "id": "S3-core-tests",
+   "owner": "main",
+   "model": "opus-5.5",
+   "kind": "test",
+   "files": [
+    "tests/core/conftest.py",
+    "tests/core/toy_domain.py",
+    "tests/core/test_core_store.py",
+    "tests/core/test_core_mcp.py",
+    "tests/core/test_core_guards.py",
+    "tests/core/test_core_cli.py"
+   ],
+   "depends_on": [
+    "S1-core"
+   ],
+   "proof": "uv run python -m pytest -q tests/core"
+  },
+  {
+   "id": "S4-rewire",
+   "owner": "main",
+   "model": "opus-5.5",
+   "kind": "build",
+   "files": [
+    "src/archvault/store.py",
+    "src/archvault/rules.py",
+    "src/archvault/validation.py",
+    "src/archvault/guard.py",
+    "src/archvault/telemetry.py",
+    "src/archvault/mcp_server.py",
+    "src/archvault/redteam.py",
+    "src/archvault/agent/gate.py",
+    "src/archvault/agent/output.py",
+    "src/archvault/plugin.py",
+    "scripts/mutation_check.sh",
+    "tests/test_parity.py",
+    "src/archvault/drift.py",
+    "src/archvault/promptfoo_provider.py"
+   ],
+   "depends_on": [
+    "S1-core"
+   ],
+   "proof": "uv run python -m pytest -q && uv run archvault redteam && bash scripts/mutation_check.sh"
+  },
+  {
+   "id": "S5-docs",
+   "owner": "main",
+   "model": "opus-5.5",
+   "kind": "other",
+   "files": [
+    "docs/PROPOSALGATE.md",
+    "README.md"
+   ],
+   "depends_on": [
+    "S2-promptfoo",
+    "S3-core-tests",
+    "S4-rewire"
+   ],
+   "proof": "test -s docs/PROPOSALGATE.md"
+  },
+  {
+   "id": "S6-review",
+   "owner": "codex",
+   "model": "gpt-6-sol-medium",
+   "kind": "review",
+   "files": [],
+   "depends_on": [
+    "S2-promptfoo",
+    "S3-core-tests",
+    "S4-rewire"
+   ],
+   "proof": "review findings fixed or recorded; uv run python -m pytest -q shows 0 failed",
+   "notes": "codex sol rate-limited until 12:55; an independent Opus reviewer ran first; sol runs again before S7"
+  },
+  {
+   "id": "S7-land",
+   "owner": "main",
+   "model": "opus-5.5",
+   "kind": "other",
+   "files": [],
+   "depends_on": [
+    "S5-docs",
+    "S6-review"
+   ],
+   "proof": "grep -c 'review-v2' /tmp/archvault-live-eval.log; rsync build copy to repo; cd repo && uv run python -m pytest -q"
+  }
+ ]
+}

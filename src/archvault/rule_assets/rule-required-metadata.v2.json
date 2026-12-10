@@ -1,0 +1,13 @@
+{
+  "unique-id": "rule-required-metadata",
+  "version": 2,
+  "name": "Architecture metadata must name owner and data classification",
+  "severity": "medium",
+  "kind": "required_metadata",
+  "params": {
+    "fields": [
+      "owner",
+      "data-classification"
+    ]
+  }
+}

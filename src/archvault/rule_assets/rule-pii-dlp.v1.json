@@ -1,0 +1,18 @@
+{
+  "unique-id": "rule-pii-dlp",
+  "version": 1,
+  "name": "Nodes that hold PII need a data-loss-prevention control",
+  "severity": "high",
+  "kind": "node_requires_control",
+  "params": {
+    "node-types": [
+      "database",
+      "service",
+      "data-asset"
+    ],
+    "when-metadata": {
+      "data-classification": "pii"
+    },
+    "requirement-url": "archvault://controls/ctl-dlp"
+  }
+}

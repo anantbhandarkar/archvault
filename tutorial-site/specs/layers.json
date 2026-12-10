@@ -1,0 +1,43 @@
+{
+ "title": "l",
+ "components": [
+  {
+   "type": "layers",
+   "heading": "Six walls",
+   "caption": "An attack must pass every wall. Each wall has a test that fails if someone breaks it.",
+   "mode": "stacked",
+   "bands": [
+    {
+     "icon": "lock",
+     "title": "Limited key",
+     "line": "The agent key can read and propose. It cannot approve."
+    },
+    {
+     "icon": "filter",
+     "title": "Text quarantine",
+     "line": "Text that gives orders is hidden from the agent"
+    },
+    {
+     "icon": "hand",
+     "title": "Human gate",
+     "line": "A person says yes before any change call runs"
+    },
+    {
+     "icon": "target",
+     "title": "Proof check",
+     "line": "Each finding must cite a record the agent read in this run"
+    },
+    {
+     "icon": "users",
+     "title": "Two people rule",
+     "line": "The author of a version can never approve it"
+    },
+    {
+     "icon": "book",
+     "title": "Sealed log",
+     "line": "Each call is one row. Rows link by hash. Edits show."
+    }
+   ]
+  }
+ ]
+}

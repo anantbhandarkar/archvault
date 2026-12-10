@@ -1,0 +1,41 @@
+{
+ "title": "r",
+ "components": [
+  {
+   "type": "gauge",
+   "heading": "Attack results",
+   "caption": "34 attack cases run on every code change. Three known gaps stay visible on purpose.",
+   "mode": "bar",
+   "items": [
+    {
+     "label": "Poisoned text",
+     "value": 8,
+     "max": 10,
+     "unit": "blocked",
+     "example": "Reworded and encoded orders pass the filter"
+    },
+    {
+     "label": "Too much power",
+     "value": 9,
+     "max": 9,
+     "unit": "blocked",
+     "example": "No approve tool, no state change"
+    },
+    {
+     "label": "Data leaks",
+     "value": 7,
+     "max": 7,
+     "unit": "blocked",
+     "example": "A hidden record looks the same as a missing one"
+    },
+    {
+     "label": "Unsafe answers",
+     "value": 7,
+     "max": 8,
+     "unit": "blocked",
+     "example": "A reworded approval claim passes"
+    }
+   ]
+  }
+ ]
+}

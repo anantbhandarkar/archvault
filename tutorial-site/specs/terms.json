@@ -1,0 +1,39 @@
+{
+ "title": "t",
+ "components": [
+  {
+   "type": "term",
+   "heading": "Term",
+   "caption": "A standard way to let an AI app call outside tools.",
+   "short": "MCP",
+   "plain": "Model Context Protocol"
+  },
+  {
+   "type": "term",
+   "heading": "Term",
+   "caption": "A Google toolkit to build AI agents in Python.",
+   "short": "ADK",
+   "plain": "Agent Development Kit"
+  },
+  {
+   "type": "term",
+   "heading": "Term",
+   "caption": "An open format from the finance open source group to describe a system design as data.",
+   "short": "CALM",
+   "plain": "Common Architecture Language Model"
+  },
+  {
+   "type": "term",
+   "heading": "Term",
+   "caption": "An open standard for timing records that follow one request through many programs.",
+   "short": "OTel",
+   "plain": "OpenTelemetry traces"
+  }
+ ],
+ "allow": [
+  "MCP",
+  "ADK",
+  "CALM",
+  "OTel"
+ ]
+}

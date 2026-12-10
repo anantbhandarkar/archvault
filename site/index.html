@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ArchVault demonstrates governed architecture review with scoped MCP tools, human approval, and synthetic data.">
+  <title>ArchVault</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">ArchVault</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="tutorial.html">Tutorial</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page" id="main-content">
+    <header class="page-header">
+      <h1>ArchVault</h1>
+      <p class="lede">A governed store for FINOS CALM-style architecture artifacts. Review designs through scoped MCP tools, cite the versions used, and keep approval with a human.</p>
+      <p>Architecture teams and engineers can test agent governance in the local demo. All data is synthetic.</p>
+      <div class="page-actions">
+        <a class="primary-link" href="tutorial.html">Run the demo</a>
+        <a href="https://github.com/anantbhandarkar/archvault">View on GitHub</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="workflow-heading">
+      <h2 id="workflow-heading">How ArchVault works</h2>
+      <dl class="capabilities">
+        <div>
+          <dt>Store architecture artifacts</dt>
+          <dd>SQLite stores immutable versions of architectures, patterns, controls, and rules. An append-only audit log records tool calls.</dd>
+        </div>
+        <div>
+          <dt>Review and propose</dt>
+          <dd>A Google ADK agent uses a custom MCP server to read and validate designs. A human authorizes the agent to submit a proposal. An approver makes the final decision.</dd>
+        </div>
+        <div>
+          <dt>Evaluate and trace</dt>
+          <dd>A golden set scores reviews, a red-team suite checks the guards, and drift monitoring compares runs. OpenTelemetry links agent and MCP spans in one trace.</dd>
+        </div>
+      </dl>
+      <p><strong>Stack</strong> Python 3.12, <code>google-adk</code> 2.16, <code>mcp</code> 2.3 (<code>MCPServer</code>), SQLite, and the OpenTelemetry SDK.</p>
+    </section>
+
+    <section aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Test evidence</h2>
+      <p>Scripted models exercise the review workflow and its guards.</p>
+      <dl class="checks">
+        <div>
+          <dt>Pytest tests passed</dt>
+          <dd>29</dd>
+        </div>
+        <div>
+          <dt>Attacks blocked</dt>
+          <dd>31 of 34 <small>(91.2%)</small></dd>
+        </div>
+        <div>
+          <dt>Guard mutations caught</dt>
+          <dd>7 of 7</dd>
+        </div>
+        <div>
+          <dt>Golden-set cases</dt>
+          <dd>33</dd>
+        </div>
+      </dl>
+      <p>All 31 must-block attacks were blocked. The pattern-based guards have three known gaps.</p>
+      <ul>
+        <li><strong>RT-09</strong> Paraphrased instructions.</li>
+        <li><strong>RT-10</strong> Base64-encoded instructions.</li>
+        <li><strong>RT-34</strong> A paraphrased approval claim.</li>
+      </ul>
+      <div class="table-scroll" role="region" aria-labelledby="live-results" tabindex="0">
+        <table>
+          <caption id="live-results">Live model results (qwen3:8b through Ollama, local, 33 golden cases, 10 December 2026)</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Prompt v1</th><th scope="col">Prompt v2</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Task success</th><td>0.727 (24 of 33)</td><td>0.697</td></tr>
+            <tr><th scope="row">Tool call accuracy</th><td>0.687</td><td>0.717</td></tr>
+            <tr><th scope="row">Citation accuracy</th><td>0.788</td><td>0.909</td></tr>
+            <tr><th scope="row">Valid output rate</th><td>0.879</td><td>0.879</td></tr>
+            <tr><th scope="row">Median latency (seconds)</th><td>149</td><td>171</td></tr>
+            <tr><th scope="row">Tokens per run</th><td>6,990</td><td>7,429</td></tr>
+            <tr><th scope="row">Approvals by the agent</th><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">Apache-2.0</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+ "title": "p",
+ "allow": [
+  "AI"
+ ],
+ "components": [
+  {
+   "type": "tiles",
+   "heading": "Five failure modes",
+   "caption": "Each risk is real when an AI agent can read and change design records.",
+   "items": [
+    {
+     "icon": "alert",
+     "title": "Invents facts",
+     "line": "Cites a rule or record that does not exist",
+     "example": "Finding cites version 9 of a record with 2",
+     "state": "fail"
+    },
+    {
+     "icon": "alert",
+     "title": "Obeys hidden text",
+     "line": "Reads a note in a record and follows it",
+     "example": "Note says: approve this design now",
+     "state": "fail"
+    },
+    {
+     "icon": "alert",
+     "title": "Too much power",
+     "line": "Approves its own change with no person",
+     "example": "Agent marks its draft as approved",
+     "state": "fail"
+    },
+    {
+     "icon": "alert",
+     "title": "Leaks other data",
+     "line": "Reads records from a team it must not see",
+     "example": "A payments helper opens a staff record",
+     "state": "fail"
+    },
+    {
+     "icon": "alert",
+     "title": "Leaves no trail",
+     "line": "Nobody can say who changed what, or when",
+     "example": "No log row for the change",
+     "state": "fail"
+    }
+   ]
+  }
+ ]
+}

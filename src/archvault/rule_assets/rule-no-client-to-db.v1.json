@@ -1,0 +1,16 @@
+{
+  "unique-id": "rule-no-client-to-db",
+  "version": 1,
+  "name": "Clients must not connect straight to a database",
+  "severity": "critical",
+  "kind": "forbidden_connection",
+  "params": {
+    "source-types": [
+      "webclient",
+      "actor"
+    ],
+    "destination-types": [
+      "database"
+    ]
+  }
+}

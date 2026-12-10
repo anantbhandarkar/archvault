@@ -1,0 +1,4 @@
+{"title":"lc","components":[{"type":"flow","heading":"Version life","caption":"A version moves forward only. The agent can only reach in review. A newer approved version later retires it.","steps":[
+{"icon":"document","title":"Draft","line":"A proposer writes it"},
+{"icon":"eye","title":"In review","line":"Waits for a person","example":"Agent changes stop here"},
+{"icon":"check","title":"Approved","line":"An approver says yes","example":"Blocked if a serious rule fails","state":"pass"}]}]}

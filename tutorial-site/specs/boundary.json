@@ -1,0 +1,40 @@
+{
+ "title": "b",
+ "components": [
+  {
+   "type": "boundary",
+   "heading": "Trust boundary",
+   "caption": "Text from records and from the model is untrusted. The store decides what is allowed.",
+   "zone_name": "ArchVault server",
+   "outside": [
+    {
+     "icon": "spark",
+     "title": "Model output",
+     "line": "Can be wrong, made up or tricked"
+    },
+    {
+     "icon": "document",
+     "title": "Record text",
+     "line": "Anyone with proposer rights can write it"
+    }
+   ],
+   "inside": [
+    {
+     "icon": "shield",
+     "title": "Rule checks",
+     "line": "Six rules, each a saved and versioned file"
+    },
+    {
+     "icon": "database",
+     "title": "Version store",
+     "line": "Old versions never change"
+    },
+    {
+     "icon": "book",
+     "title": "Audit log",
+     "line": "Append only, hash linked"
+    }
+   ]
+  }
+ ]
+}

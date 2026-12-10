@@ -1,0 +1,13 @@
+{
+  "unique-id": "rule-db-encryption",
+  "version": 1,
+  "name": "Databases must encrypt data at rest",
+  "severity": "high",
+  "kind": "node_requires_control",
+  "params": {
+    "node-types": [
+      "database"
+    ],
+    "requirement-url": "archvault://controls/ctl-encryption-at-rest"
+  }
+}

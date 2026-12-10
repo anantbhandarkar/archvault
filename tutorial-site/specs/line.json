@@ -1,0 +1,4 @@
+{"title":"ln","components":[{"type":"flow","heading":"One agent run","caption":"Question: review the wallet design, version 1. Result: two findings, each with a record and version.","steps":[
+{"icon":"target","title":"Plan","line":"A planner model lists the tools to call and why","example":"Three step plan"},
+{"icon":"search","title":"Use tools","line":"An executor model fetches the record and runs the rules","example":"Two rule failures found"},
+{"icon":"filter","title":"Check answer","line":"Code checks that each finding cites what was read","example":"Wallet v1: no encryption, plain web link","state":"pass"}]}]}

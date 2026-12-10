@@ -1,0 +1,22 @@
+{
+ "title": "lp",
+ "components": [
+  {
+   "type": "loop",
+   "heading": "Safe prompt change",
+   "caption": "Each prompt or model change runs the same golden set and attack set first.",
+   "step": {
+    "icon": "gear",
+    "title": "Run the checks",
+    "line": "Golden set, attack set, then compare with the last run"
+   },
+   "condition": "Repeat when quality drops more than 5 points",
+   "exit": {
+    "icon": "check",
+    "title": "Keep the change",
+    "line": "No drop and no new attack passes",
+    "state": "pass"
+   }
+  }
+ ]
+}

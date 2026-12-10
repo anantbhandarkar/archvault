@@ -1,0 +1,8 @@
+{
+  "unique-id": "rule-ref-integrity",
+  "version": 1,
+  "name": "Relationships must reference declared nodes",
+  "severity": "high",
+  "kind": "referential_integrity",
+  "params": {}
+}

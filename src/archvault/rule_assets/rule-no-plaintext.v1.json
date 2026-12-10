@@ -1,0 +1,14 @@
+{
+  "unique-id": "rule-no-plaintext",
+  "version": 1,
+  "name": "No plaintext protocols on connections",
+  "severity": "high",
+  "kind": "forbidden_protocol",
+  "params": {
+    "protocols": [
+      "HTTP",
+      "FTP",
+      "TCP"
+    ]
+  }
+}

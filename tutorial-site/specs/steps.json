@@ -1,0 +1,41 @@
+{
+ "title": "st",
+ "components": [
+  {
+   "type": "flow",
+   "heading": "Five steps",
+   "caption": "All steps run on your own computer. No paid model is needed.",
+   "steps": [
+    {
+     "icon": "download",
+     "title": "Install",
+     "line": "uv sync",
+     "example": "About one minute"
+    },
+    {
+     "icon": "database",
+     "title": "Seed",
+     "line": "Make fake designs and keys",
+     "example": "29 versions, 6 rules"
+    },
+    {
+     "icon": "spark",
+     "title": "Review",
+     "line": "Run the agent on one design",
+     "example": "Answer yes at the gate"
+    },
+    {
+     "icon": "users",
+     "title": "Decide",
+     "line": "Approve as a second person"
+    },
+    {
+     "icon": "book",
+     "title": "Audit",
+     "line": "Read the log and check its hash chain",
+     "state": "pass"
+    }
+   ]
+  }
+ ]
+}

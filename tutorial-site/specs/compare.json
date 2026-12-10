@@ -1,0 +1,44 @@
+{
+ "title": "c",
+ "allow": [
+  "AI"
+ ],
+ "components": [
+  {
+   "type": "compare",
+   "heading": "With and without",
+   "caption": "The same agent. The difference is the path its changes must take.",
+   "rows": [
+    "Who can approve",
+    "Claim proof",
+    "Record tricks",
+    "After a mistake",
+    "Quality drift"
+   ],
+   "options": [
+    {
+     "title": "Open agent",
+     "icon": "bolt",
+     "values": [
+      "The agent itself",
+      "None asked",
+      "Follows the text",
+      "Hard to trace",
+      "Nobody knows"
+     ]
+    },
+    {
+     "title": "With ArchVault",
+     "icon": "shield",
+     "values": [
+      "Only a second person",
+      "Record and version",
+      "Text is hidden",
+      "Every call is logged",
+      "Drift report flags it"
+     ]
+    }
+   ]
+  }
+ ]
+}

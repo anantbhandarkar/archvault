@@ -1,0 +1,6 @@
+{"title":"h","components":[{"type":"flow","heading":"Five habits","caption":"Add them in this order. Each habit makes the next one easier to trust.","steps":[
+{"icon":"server","title":"Tools, not access","line":"A small set of named tools, each checks the key"},
+{"icon":"hand","title":"Propose only","line":"A person with another role approves, in the store"},
+{"icon":"target","title":"Ask for proof","line":"Each claim cites a record and version read now"},
+{"icon":"shield","title":"Attack each change","line":"Attack cases run in the build next to unit tests"},
+{"icon":"clock","title":"Measure first","line":"Golden cases on each new model or prompt"}]}]}
