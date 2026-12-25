@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import statistics
@@ -81,20 +82,27 @@ def _pct(xs: list[float], q: float) -> float:
 
 async def run_eval(model: str, prompt_version: str = "review-v1", golden: str = "evals/golden.json",
                    out_dir: str = "reports", drift_db: str = "reports/metrics.db", limit: int | None = None,
-                   note: str = "", trace_file: str | None = None) -> dict:
+                   note: str = "", trace_file: str | None = None, concurrency: int = 1) -> dict:
+    """Score every golden case. Keep concurrency at 1 for a real model, because parallel cases change the latency numbers."""
     cases = json.loads(Path(golden).read_text())[:limit]
     work = tempfile.mkdtemp(prefix="archvault-eval-")
     seed_db = os.path.join(work, "seed.db")
     seed_store, tokens = seeded_store(seed_db)
-    rows = []
-    for case in cases:
+    slots = asyncio.Semaphore(concurrency)
+
+    async def run_case(case: dict) -> dict:
         db = os.path.join(work, f"{case['id']}.db")
         store = seed_store.copy_to(db)  # each case gets a fresh copy, so proposals do not leak between cases
-        r = await run_review(case["task"], db_path=db, token=tokens["agent"], model_name=model,
-                             prompt_version=prompt_version, gate=Scripted(list(case.get("gate_answers", []))),
-                             trace_file=trace_file)
-        rows.append(score_case(case, r, store) | {"answer_excerpt": (r.text or "")[:300]})
-        print(f"  {case['id']}: success={rows[-1]['success']} tools={rows[-1]['tool_call_accuracy']} cites={rows[-1]['citation_accuracy']} {r.latency_s}s", flush=True)
+        async with slots:
+            r = await run_review(case["task"], db_path=db, token=tokens["agent"], model_name=model,
+                                 prompt_version=prompt_version, gate=Scripted(list(case.get("gate_answers", []))),
+                                 trace_file=trace_file)
+        row = score_case(case, r, store) | {"answer_excerpt": (r.text or "")[:300]}
+        print(f"  {case['id']}: success={row['success']} tools={row['tool_call_accuracy']} cites={row['citation_accuracy']} {r.latency_s}s", flush=True)
+        return row
+
+    # gather keeps the order of the cases, so the report does not depend on which case ends first
+    rows = await asyncio.gather(*(run_case(c) for c in cases))
     lat = [x["latency_s"] for x in rows]
     costs = [x["cost_usd"] for x in rows]
     metrics = {
