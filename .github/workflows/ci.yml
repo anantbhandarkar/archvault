@@ -6,6 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      # The cached environment also holds the compiled files of the large libraries.
+      # The key is the exact lock file, and uv sync still checks the result.
+      - uses: actions/cache@v4
+        with:
+          path: .venv
+          key: venv-${{ runner.os }}-3.12-${{ hashFiles('uv.lock', 'pyproject.toml') }}
       - run: uv sync --python 3.12
       # Unit, MCP, ADK-agent (scripted model), golden-set and red-team regression tests. No network model calls.
       - run: uv run python -m pytest -q -n auto --durations=10
