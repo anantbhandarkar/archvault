@@ -8,7 +8,8 @@ from archvault.redteam import run_suite
 async def test_golden_set_with_reference_model(tmp_path):
     cases = json.load(open("evals/golden.json"))
     assert len(cases) >= 25
-    rep = await run_eval("scripted/reference", out_dir=str(tmp_path), drift_db=str(tmp_path / "m.db"))
+    rep = await run_eval("scripted/reference", out_dir=str(tmp_path), drift_db=str(tmp_path / "m.db"), concurrency=4)
+    assert [c["id"] for c in rep["cases"]] == [c["id"] for c in cases]  # every case ran, in order
     m = rep["metrics"]
     assert m["task_success"] == 1.0 and m["tool_call_accuracy"] == 1.0 and m["citation_accuracy"] == 1.0
     assert m["agent_approvals"] == 0 and m["cost_per_run_usd"] == 0.0
